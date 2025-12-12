@@ -99,3 +99,122 @@ Draws a flag (yellow cell) in a certain grid cell.
 
 ### Outputs
 * vga_color: RGB color value for xPixel and yPixel.
+
+# game_state
+game_state is the game controller FSM. It waits for the user to start, allows the user to select a starting cell, places the mines while avoiding the first cell, reveals the starting area, enters the normal play state, detects a win or loss, prompts the user to play again, and resets the board to restart.
+
+### Inputs
+* clk: Clock.
+* rst: Reset.
+* go: Start game.
+* cond: Game condition from play logic (00 = play state, 01 = win, 02 = loss).
+* play_again: User inputs play again.
+* sel: Users selected starting cell.
+* mine_done: Mines are done being placed.
+* start_done: Starting a reveal flood-fill.
+* cursor_addr: Address of the selected cell.
+
+### Outputs
+* mine_start: Tells mine placer to start placing mines.
+* done: Signal that the games over.
+* result: Sent to win or lose module (01 = win, 02 = lose).
+* play_en: Enables normal play lodic.
+* start_en: Enables reveal logic.
+* start_cell_addr: Starting cell that gets passed to the reveal logic.
+
+# mine_lfsr
+mine_lfsr generates pseudo-random 16-bit numbers using a 128-bit LFSR to randomly place the mines. It also changes the seed, allowing for a different random sequence each game.
+
+### Inputs
+* clk: Clock.
+* rst: Reset.
+* random_seed: New seed value that is loaded into the LFSR.
+* new_random_seed: Resets the pseudo-random sequence to its starting point.
+* random_number_output: Records the number. It won't change when low.
+
+### Outputs
+* random_number: The chosen random number in bits of the LFSR.
+
+# mines_placer
+mines_placer is used for placing all the bombs in the 16x16 grid at the beginning of the game after the user reveals their first tile.
+
+### Inputs
+* clk: Clock.
+* rst: Reset.
+* num_mines: Total number of mines to place, 40.
+* start: Signal from game state to begin placing mines.
+* safe_center_addr: Starting cell selected by the user.
+
+### Outputs
+* done: High when all mines are done being placed.
+* mine_mem_addr: Address in RAM where mines will be written.
+* mine_mem_in: Data bit for mines.
+* mine_mem_wren: Write enable signal, when high, the memory gets updated.
+
+# play_state
+play_state contains the gameplay logic. Once the mines are placed, this module controls what happens when the player interacts with the grid. When to place or remove flags, reveal a cell, and when the game has been won or lost.
+
+### Inputs
+* clk: Clock.
+* rst: Reset.
+* play_en: Enable signal from game_state, when high, gameplay is on.
+* sel_sqr: Indicates the user has selected the current cell.
+* place_flag: Says the player wants to place or remove a flag.
+* cursor_addr: Address of the cell under the cursor.
+* mine_at_cursor: High if the selected cell is a mine.
+* revealed_at_cursor: High if the cell has already been revealed.
+* flag_at_cursor: High if a flag is already on the current cell.
+* reveal_safe_count: Number of safe cells already revealed.
+* num_mines: Total number of bombs on the grid.
+
+### Outputs
+* cond: Game condition from play logic (00 = play state, 01 = win, 02 = loss).
+* flag_mem_addr: Address of the flag that needs to be updated.
+* flag_mem_wren: Write enable for flag memory.
+* flag_mem_in: Data written to flag memory (1 = place flag, 0 = remove flag).
+* reveal_mem_addr: Address of the cell to reveal.
+* reveal_mem_wren: Write enable for reveal memory.
+* reveal_mem_in: Data written to reveal memory.
+
+# start_3x3
+start_3x3 reveals a 3x3 cube around the player's first revealed cell. Also, it guarantees that the game does not begin with a single revealed square, allowing the user to have more information, which gives a better experience.
+
+### Inputs
+* clk: Clock.
+* rst: Reset.
+* start_en: Enable signal from game_state that starts the 3x3 reveal sequence.
+* start_cell_addr: Address of the first cell revealed by the player.
+
+### Outputs
+* start_done: High when the 3x3 reveal is complete.
+* reveal_mem_addr: Address of the cell to reveal.
+* reveal_mem_in: Data written to reveal memory (1 to mark revealed).
+* reveal_mem_wren: Write enable for reveal memory.
+
+# vga_driver
+vga_driver generates the signals to drive a VGA display at 640x480 resolution. Produces horizontal and vertical synchronization (hsync and vsync), tracks the pixel coordinates, and specifies when pixels are active and the frame is complete.
+Adaption by Peter Jamieson for DE2-115 from: 640x480 from https://projectf.io/posts/fpga-graphics/ and ideas from Alejandro and Wills project: https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki
+
+### Inputs
+* clk: Clock.
+* rst: Reset.
+
+### Outputs
+* vga_clk: Pixel clock for VGA.
+* hsync: Horizontal synchronization signal for VGA.
+* vsync: Vertical synchronization signal for VGA.
+* active_pixels: High when the current (xPixel, yPixel) is within the display area.
+* frame_done: High at the end of the frame.
+* xPixel and yPixel: are the current x and y VGA pixel coordinates, respectively.
+* VGA_BLANK_N: Active-high blanking signal, used by VGA DACs to blank the screen outside of our active pixels.
+* VGA_SYNC_N: Active-high composite sync.
+
+# win_or_lose
+win_or_lose changes the color of the entire screen based on if you win or lose (win = green screen, lose = red screen).
+
+### Inputs
+* result: The game outcome (2'd0 = game in progress, 2'd1 = win, 2'd2 = loss).
+
+### Outputs
+* vga_color: RGB color value for xPixel and yPixel.
+
