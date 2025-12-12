@@ -19,8 +19,8 @@ draw_mines is responsible for coloring the cells purple, representing a bomb on 
 grid_creation generates a 16x16 grid with a grey background and black lines separating each cell.
 
 ### Inputs
-* xPixel and yPixel: are the current x and y VGA pixel coordinates, respectively.
-* active_pixels: turns the module on.
+* xPixel and yPixel: Are the current x and y VGA pixel coordinates, respectively.
+* active_pixels: Turns the module on.
 
 ### Outputs
 * vga_color: RGB color value for xPixel and yPixel.
@@ -41,3 +41,61 @@ mine_algorithm is used to pseudo-randomly place mines on the 16x16 grid using va
 * mine_alg_mem_addr: Memory address where mine is written.
 * mine_alg_mem_in: Value to write (1 for mine).
 * mine_alg_mem_wren: Write enable for memory.
+
+# board_state
+Stores and holds the three different 16x16 grids we have, mine_map, flag_map, and revealed_map.
+
+### Inputs
+* clk: Clock.
+* rst: Reset.
+* debug_number: Used to reveal the entire grid.
+* mine_wr_addr: Cell address where mine should be.
+* mine_wr_en: Place mine here is 1.
+* flag_wr_addr: What cell the user wants to put a flag on.
+* flag_wr_data: 1 = place flag, 0 = remove flag.
+* flag_wr_en: Enables writing flag map.
+* reveal_wr_addr: What cell is being revealed.
+* reveal_wr_data: 1 = reveal, 0 = hide.
+* reveal_wr_en: Write enable for reveal map.
+* xCell: Column of cell being drawn.
+* yCell: Row of cell being drawn.
+* cursor_addr: Address of cell where the cursor currently is.
+
+### Outputs
+* mine_present: Whether the cell contains a mine or not.
+* mine_at_cursor: Whether the cursor's cell has a mine.
+* flag_at_cursor: Whether the cursor is at a flagged cell.
+* flag_present: Whether there is a flag at that cell.
+* revealed_at_cursor: Whether the cursor cell has already been revealed.
+* cell_revealed: Whether the current VGA cell is revealed.
+* adj_count: How many bombs are around the cell.
+* reveal_safe_count: Number of safe cells the user has revealed.
+
+# cursor_sqr
+Handles all cursor movement and cursor actions, including selecting tiles and placing flags.
+
+### Inputs
+* xPixel and yPixel: Are the current x and y VGA pixel coordinates, respectively.
+* active_pixels: Turns the module on.
+* clk: Clock.
+* rst: Reset.
+* KEY[3:0]: Inputs used for movement and actions. (KEY[0] = move right or place flag, KEY[1] = move left or reveal cell, KEY[2] = move up, KEY[3] = move down.
+* switch: Controls if system is in move or action mode. (switch = 0 is movement, switch = 1 is action)
+
+### Outputs
+* vga_color: RGB color value for xPixel and yPixel.
+* sel_start: The player has selected a cell.
+* place_flag: Player wants to place or remove a flag.
+* sle_sqr: Selection indicator.
+* cursor_addr: Encodes the cursor's current grid cell.
+
+# draw_flag
+Draws a flag (yellow cell) in a certain grid cell.
+
+### Inputs
+* xPixel and yPixel: Are the current x and y VGA pixel coordinates, respectively.
+* active_pixels: Turns the module on.
+* flag_here: Signal saying if the current cell should be a flag (1 = flag, 0 = no flag).
+
+### Outputs
+* vga_color: RGB color value for xPixel and yPixel.
