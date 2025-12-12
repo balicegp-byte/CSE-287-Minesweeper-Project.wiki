@@ -3,6 +3,18 @@ _For this project, we will only be discussing files that are important. These in
 # Final_project
 Final_project is our top-level module and acts as the central hub that coordinates every other module. It instantiates every other module and manages the memory structure that stores mine locations and revealed cells.
 
+### Inputs
+* CLOCK_50: 50 MHz clock system.
+* SW[9:0]: SW[0] = reset game, SW[1] = start game, SW[2] = turn on cursor movement, SW[3] = play again after a win or loss, SW[8] = debug mode to show numbers, SW[9] = debug mode to show mines.
+* KEY[3:0]: Inputs used for movement and actions. (KEY[0] = move right or place flag, KEY[1] = move left or reveal cell, KEY[2] = move up, KEY[3] = move down.
+
+### Outputs
+* HEX0-HEX3: 7-segment displays, they're all turned off.
+* LEDR[9:0]: Debug LEDs, LEDR[0] = play_en, LEDR[1] = mine_done, LEDR[2] = mine_mem_wren, LEDR[3] = show_mines, LEDR[4] = game_done.
+* 
+* 
+* 
+
 # draw_mines
 draw_mines is responsible for coloring the cells purple, representing a bomb on the VGA. These bombs are only revealed when a bomb tile is selected and revealed or in the debugging stage. 
 
