@@ -11,9 +11,14 @@ Final_project is our top-level module and acts as the central hub that coordinat
 ### Outputs
 * HEX0-HEX3: 7-segment displays, they're all turned off.
 * LEDR[9:0]: Debug LEDs, LEDR[0] = play_en, LEDR[1] = mine_done, LEDR[2] = mine_mem_wren, LEDR[3] = show_mines, LEDR[4] = game_done.
-* 
-* 
-* 
+* VGA_BLANK_N: Active-high signal that enables the display of pixels.
+* VGA_CLK: Pixel clock for VGA.
+* VGA_HS: Horizontal sync pulse.
+* VGA_VS: Vertical sync pulse.
+* VGA_SYNC_N: Always high, not used.
+* VGA_R: VGA RGB signal red.
+* VGA_G: VGA RGB signal green.
+* VGA_B: VGA RGB signal blue.
 
 # draw_mines
 draw_mines is responsible for coloring the cells purple, representing a bomb on the VGA. These bombs are only revealed when a bomb tile is selected and revealed or in the debugging stage. 
