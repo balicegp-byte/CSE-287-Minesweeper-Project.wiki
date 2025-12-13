@@ -23,12 +23,12 @@ Player will win if all safe tiles have been revealed. Player will lose if mine i
 
 ## Number values
 Below are the values for the numbers.
--0 → 24'hFFFFFF (white) 
--1 → 24'h0000FF (blue) 
--2 → 24'h008000 (green) 
--3 → 24'hFF0000 (red) 
--4 → 24'h000080 (dark blue / navy) 
--5 → 24'h800000 (maroon) 
--6 → 24'h008080 (teal) 
--7 → 24'h000000 (black) 
--8 → 24'h808080 (gray) 
+- 0 → 24'hFFFFFF (white) 
+- 1 → 24'h0000FF (blue) 
+- 2 → 24'h008000 (green) 
+- 3 → 24'hFF0000 (red) 
+- 4 → 24'h000080 (dark blue / navy) 
+- 5 → 24'h800000 (maroon) 
+- 6 → 24'h008080 (teal) 
+- 7 → 24'h000000 (black) 
+- 8 → 24'h808080 (gray) 
