@@ -1,8 +1,8 @@
-Here is a video showcasing basic functioning gameplay of our Minesweeper project:
+Here is a video showcasing basic functioning gameplay of our Minesweeper project and our thought process behind making correct flag and reveal choices:
 
 > https://youtu.be/5qlz6ILMlK0?si=qblqKgd-Mgh-yOc6
 
-Video demonstrating the start and mine placement as well as going into further detail about how it works:
+Video demonstrating the start and mine placement, as well as going into further detail about how the modules work and function:
 
 > https://youtu.be/Etmuhhsu0vE?si=SQUSWzwYQzoWWllk
 
