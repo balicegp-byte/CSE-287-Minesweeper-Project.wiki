@@ -1,7 +1,15 @@
 ## Results
 Our final design correctly implements a fully playable 16x16 grid of Minesweeper on the FPGA with a VGA output of 640x480. The system integrates graphics, user interaction, and game logic using Verilog. 
 
-A feature we were successfully able to implement was allowing the user to move, select tiles, and place and remove flags. We did this through the usage of switches and keys, keys to move up, down, left, right, reveal a tile, and flag and unflag a tile. We used switches to switch between the action and movement stages. This is displayed here in this video:
+A feature we were successfully able to implement was allowing the user to move, select tiles, and place and remove flags. We did this through the usage of switches and keys, keys to move up, down, left, right, reveal a tile, and flag and unflag a tile. We used switches to switch between the action and movement stages. However due to time constraints we were unable to properly implement features such as such as flooding or reset the grid after a fail or win state has been reached.
+
+Functionally, the design maintains three 256-cell state maps (mine, flag, revealed), totaling 768 bits of board storage. The mine placement logic generates exactly num_mines mines without duplicates and enforces a protected 3×3 safe zone around the first revealed cell. Adjacent-mine numbers (0–8) are computed by scanning the eight neighboring cells for each tile, and the VGA output updates in real time to reflect reveals, flags, and the cursor position.
+
+Many of the improvements made over the course of this project were mostly made to increase user friendliness. For example, initially our flag was large red square that covered the entire tile on the grid. This resulted in the flag and reveal tiles either being completely covered while the cursor was over it which could make it difficult to properly distinguish between a flag or reveal tile.
+
+One major bug involved win/lose transitions not displaying correctly. We found that cond was being cleared immediately when leaving the play state, so win/lose signals were not held long enough for the game state logic to react. We fixed this by making cond “sticky” and only clearing it on a new play session, using a registered version of play_en (play_en_d) to detect the rising edge.
+
+Some major improvements that could be implemented in future are proper flood logic in order to make the game feel more like proper minesweeper and the ability to reset the board from the win/lost state without needing to flip the rst switch.
 
 ## Conclusion
-I can do the conclusion: A conclusion summarizing the project and what was presented in this document
+In this document, we presented the design and implementation of a complete Minesweeper game built in Verilog for an FPGA. The project covers the full gameplay loop: generating a minefield with a safe first-click region, tracking mines/flags/revealed cells in on-chip memory, computing adjacent-mine numbers for display, handling user input through a cursor and button controls, and detecting win/lose conditions to transition the game state and update the VGA output. Key modules were introduced to separate responsibilities (mine placement, initial 3×3 reveal, board state storage/number calculation, and play-state control), resulting in a modular and testable architecture. Overall, the final system successfully demonstrates a functional hardware-based Minesweeper implementation with real-time VGA rendering and responsive user interaction.
