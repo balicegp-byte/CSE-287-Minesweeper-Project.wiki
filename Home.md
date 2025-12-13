@@ -1,1 +1,1 @@
-Welcome to the CSE-287-Minesweeper-Project wiki!
+**Welcome to the CSE-287-Minesweeper-Project wiki! This is the title page. Please go to the page with the information you are curious about, or read through and see how we developed Minsweeper!**
